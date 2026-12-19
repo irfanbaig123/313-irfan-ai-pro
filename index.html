@@ -1,1 +1,151 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>313 IRFAN AI PRO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif;padding:15px}
+.box{max-width:520px;margin:25px auto;background:#111b2c;padding:20px;border:1px solid #1cba82;border-radius:16px}
+h1{text-align:center;color:#20e6a0;font-size:25px}
+h2{color:#20e6a0;font-size:18px}
+p{color:#c5d2e5}
+input,select,button{width:100%;padding:14px;margin:8px 0;border-radius:9px;border:1px solid #34445c;background:#17243a;color:white;font-size:16px}
+button{background:#08a875;border:0;font-weight:bold;color:white}
+button:active{opacity:.7}
+.small{text-align:center;font-size:12px;color:#aab7ca}
+#app{display:none}
+.result{background:#071d1a;border:1px solid #16c98a;padding:18px;border-radius:12px;text-align:center;margin-top:15px}
+.signal{font-size:35px;font-weight:bold;color:#20e6a0}
+.stat{background:#17243a;padding:12px;border-radius:8px;margin:8px 0}
+</style>
+</head>
+<body>
+
+<div class="box" id="login">
+<h1>313 IRFAN AI PRO</h1>
+<p class="small">PERSONAL PASSWORD LOGIN</p>
+<input id="password" type="password" placeholder="Enter password">
+<button onclick="loginUser()">LOGIN</button>
+<p id="message" class="small"></p>
+</div>
+
+<div class="box" id="app">
+<h1>313 IRFAN AI PRO</h1>
+<p class="small">TRADING SIGNAL DEMO SYSTEM</p>
+
+<h2>MARKET SELECTION</h2>
+<select id="type" onchange="changeMarkets()">
+<option value="OTC">OTC MARKET</option>
+<option value="FOREX">FOREX LIVE</option>
+</select>
+
+<select id="market"></select>
+
+<h2>TRADE EXPIRY</h2>
+<select id="expiry">
+<option>30 Seconds</option>
+<option>1 Minute</option>
+<option>2 Minutes</option>
+<option>3 Minutes</option>
+<option>5 Minutes</option>
+<option>10 Minutes</option>
+<option>15 Minutes</option>
+<option>30 Minutes</option>
+</select>
+
+<div class="stat">Signals used: <span id="count">0</span> / 30</div>
+
+<button onclick="getSignal()">GENERATE DEMO SIGNAL</button>
+
+<div class="result">
+<div id="signal" class="signal">READY</div>
+<p id="details">Select market and expiry</p>
+</div>
+
+<h2>ANALYSIS MODULES</h2>
+<div class="stat">✓ Price Action</div>
+<div class="stat">✓ Support & Resistance</div>
+<div class="stat">✓ Breakout / Breakdown</div>
+<div class="stat">✓ Candlestick Patterns</div>
+<div class="stat">✓ ICT / SMC Concepts</div>
+<div class="stat">✓ Liquidity Sweep</div>
+<div class="stat">✓ CHoCH / BOS</div>
+<div class="stat">✓ Order Blocks / FVG</div>
+<div class="stat">✓ Risk Management</div>
+
+<h2>RISK MANAGEMENT</h2>
+<div class="stat">Suggested learning risk: 1%</div>
+<div class="stat">Demo signal limit: 30 per page session</div>
+
+<button onclick="logoutUser()">LOGOUT</button>
+<p class="small">Demo output only. Not verified trading advice.</p>
+</div>
+
+<script>
+const BOT_PASSWORD="Irfan@313King26";
+let signals=0;
+
+const otc=[
+"EUR/USD OTC","GBP/USD OTC","USD/JPY OTC",
+"AUD/USD OTC","USD/CAD OTC","EUR/GBP OTC",
+"EUR/JPY OTC","GBP/JPY OTC","NZD/USD OTC",
+"USD/CHF OTC"
+];
+
+const forex=[
+"EUR/USD","GBP/USD","USD/JPY","AUD/USD",
+"USD/CAD","EUR/GBP","EUR/JPY","GBP/JPY",
+"NZD/USD","USD/CHF","XAU/USD"
+];
+
+function loginUser(){
+let p=document.getElementById("password").value;
+if(p===BOT_PASSWORD){
+document.getElementById("login").style.display="none";
+document.getElementById("app").style.display="block";
+changeMarkets();
+}else{
+document.getElementById("message").innerText="Wrong password";
+}
+}
+
+function changeMarkets(){
+let type=document.getElementById("type").value;
+let list=type==="OTC"?otc:forex;
+let menu=document.getElementById("market");
+menu.innerHTML="";
+list.forEach(item=>{
+let option=document.createElement("option");
+option.textContent=item;
+menu.appendChild(option);
+});
+}
+
+function getSignal(){
+if(signals>=30){
+alert("30 demo signals limit reached. Refresh page to reset.");
+return;
+}
+signals++;
+document.getElementById("count").innerText=signals;
+
+let direction=Math.random()<0.5?"CALL ↑":"PUT ↓";
+let market=document.getElementById("market").value;
+let expiry=document.getElementById("expiry").value;
+document.getElementById("signal").innerText=direction;
+document.getElementById("details").innerText=
+"Market: "+market+" | Expiry: "+expiry+
+" | Demo signal #"+signals;
+}
+
+function logoutUser(){
+document.getElementById("app").style.display="none";
+document.getElementById("login").style.display="block";
+document.getElementById("password").value="";
+}
+</script>
+</body>
+</html>
