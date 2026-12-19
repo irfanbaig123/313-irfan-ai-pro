@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>313 IRFAN AI PRO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif;padding:15px}
+header{text-align:center;padding:20px;border:1px solid #1cba82;border-radius:15px;background:#101b29}
+.logo{font-size:35px;font-weight:bold;color:#21e6a0}
+h1{font-size:23px;margin:8px}
+p{color:#a9b9c8}
+.panel{background:#111d2d;border:1px solid #26394b;border-radius:14px;padding:16px;margin-top:15px}
+label{display:block;margin:12px 0 7px;color:#b8c8d8}
+select,button{width:100%;padding:14px;border-radius:9px;border:1px solid #345064;background:#17283b;color:white;font-size:16px}
+button{background:#08a978;color:white;font-weight:bold;border:0;margin-top:18px}
+button:active{opacity:.7}
+.signal{text-align:center;font-size:27px;font-weight:bold;margin:15px 0}
+.green{color:#22e6a0}.red{color:#ff6565}
+.small{font-size:13px;color:#91a4b6}
+#result{display:none}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">313</div>
+<h1>IRFAN AI PRO</h1>
+<p>AI STYLE TRADING SIGNAL SYSTEM</p>
+</header>
+
+<div class="panel">
+<h3>⚡ SIGNAL GENERATOR</h3>
+
+<label>Market Type</label>
+<select id="type">
+<option>OTC</option>
+<option>Forex LIVE</option>
+</select>
+
+<label>Select Market</label>
+<select id="market"></select>
+
+<label>Expiry Time</label>
+<select id="expiry">
+<option>30 Seconds</option>
+<option>1 Minute</option>
+<option>2 Minutes</option>
+<option>3 Minutes</option>
+<option>5 Minutes</option>
+<option>10 Minutes</option>
+<option>15 Minutes</option>
+<option>30 Minutes</option>
+</select>
+
+<button onclick="generate()">GENERATE SIGNAL</button>
+<div id="result" class="panel">
+<div class="small">YOUR SIGNAL</div>
+<div id="direction" class="signal"></div>
+<div id="details"></div>
+</div>
+</div>
+
+<div class="panel">
+<h3>ANALYSIS MODULES</h3>
+<p>✓ Price Action</p>
+<p>✓ Support & Resistance</p>
+<p>✓ Breakout / Breakdown</p>
+<p>✓ Candlestick Patterns</p>
+<p>✓ ICT / SMC Concepts</p>
+<p>✓ Liquidity Sweep</p>
+<p>✓ CHoCH / BOS</p>
+<p>✓ Order Blocks / FVG</p>
+<p>✓ Risk Management</p>
+<p class="small">Modules listed are educational labels, not verified live analysis.</p>
+</div>
+
+<div class="panel">
+<h3>RISK MANAGEMENT</h3>
+<p>Recommended risk: 1% per trade</p>
+<p>Daily signal limit: 30</p>
+<p class="small">No profit guarantee. Verify every setup before trading.</p>
+</div>
+
+<script>
+const otc=[
+"AUD/CAD OTC","AUD/CHF OTC","AUD/JPY OTC",
+"AUD/USD OTC","CAD/JPY OTC","EUR/GBP OTC",
+"EUR/JPY OTC","EUR/USD OTC","GBP/JPY OTC",
+"GBP/USD OTC","NZD/USD OTC","USD/CAD OTC",
+"USD/CHF OTC","USD/JPY OTC"
+];
+const forex=[
+"EUR/USD","GBP/USD","USD/JPY","AUD/USD",
+"USD/CAD","USD/CHF","NZD/USD","EUR/GBP",
+"EUR/JPY","GBP/JPY","AUD/JPY"
+];
+function update(){
+let arr=document.getElementById("type").value==="OTC"?otc:forex;
+document.getElementById("market").innerHTML=arr.map(x=>`<option>${x}</option>`).join("");
+}
+document.getElementById("type").onchange=update;
+update();
+let count=0;
+function generate(){
+if(count>=30){alert("Daily demo signal limit reached");return;}
+count++;
+let call=Math.random()>.5;
+document.getElementById("result").style.display="block";
+document.getElementById("direction").textContent=call?"CALL ↑":"PUT ↓";
+document.getElementById("direction").className="signal "+(call?"green":"red");
+document.getElementById("details").innerHTML=
+"Market: "+document.getElementById("market").value+
+"<br>Expiry: "+document.getElementById("expiry").value+
+"<br>Signal: Demo random output"+
+"<br>Daily signals: "+count+"/30";
+}
+</script>
+</body>
+</html>
